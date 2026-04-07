@@ -28,6 +28,12 @@ class HomePage extends StatelessWidget {
             subtitle: 'Fazer login na aplicação',
             destination: '/login',
           ),
+          DestinationTileWidget(
+            icon: Icons.info,
+            title: 'Other',
+            subtitle: 'Outra página',
+            destination: '/other',
+          ),
         ],
       ),
     );
