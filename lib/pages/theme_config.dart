@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gerencia_de_estado/pages/providers/app_providers.dart';
 
-class ThemeConfigurationPage extends StatefulWidget {
+
+class ThemeConfigurationPage extends ConsumerStatefulWidget {
   const ThemeConfigurationPage({super.key});
 
   @override
-  State<ThemeConfigurationPage> createState() => _ThemeConfigurationPageState();
+  ConsumerState<ConsumerStatefulWidget> createState() => _ThemeConfigurationPageState();
 }
 
-class _ThemeConfigurationPageState extends State<ThemeConfigurationPage> {
-  String _selectedTheme = 'light';
-
+class _ThemeConfigurationPageState extends ConsumerState<ThemeConfigurationPage> {
   final List<Map<String, dynamic>> _themeOptions = [
-    {'value': 'light', 'title': 'Tema Claro', 'icon': Icons.light_mode},
-    {'value': 'dark', 'title': 'Tema Escuro', 'icon': Icons.dark_mode},
-    {'value': 'system', 'title': 'Padrão do Sistema', 'icon': Icons.settings},
+    {'value': Brightness.light, 'title': 'Tema Claro', 'icon': Icons.light_mode},
+    {'value': Brightness.dark, 'title': 'Tema Escuro', 'icon': Icons.dark_mode},
   ];
 
   final fonts = [
@@ -98,17 +98,15 @@ class _ThemeConfigurationPageState extends State<ThemeConfigurationPage> {
               style: Theme.of(context).textTheme.titleLarge,
             ),
           ),
-          RadioGroup<String>(
-            groupValue: _selectedTheme,
+          RadioGroup<Brightness>(
+            groupValue: ref.watch(brightnessProvider),
             onChanged: (value) {
-              setState(() {
-                _selectedTheme = value!;
-              });
+              ref.read(brightnessProvider.notifier).state = value!;
             },
             child: Column(
               children: [
                 ..._themeOptions.map((option) {
-                  return RadioListTile<String>(
+                  return RadioListTile<Brightness>(
                     title: Text(option['title']),
                     value: option['value'],
                     secondary: Icon(option['icon']),
@@ -130,11 +128,9 @@ class _ThemeConfigurationPageState extends State<ThemeConfigurationPage> {
             children: Colors.primaries.map((color) {
               return FilterChip(
                 label: Icon(Icons.color_lens, color: color),
-                selected: _selectedColor == color,
+                selected: ref.watch(colorProvider) == color,
                 onSelected: (selected) {
-                  setState(() {
-                    _selectedColor = color;
-                  });
+                  ref.read(colorProvider.notifier).state = color;
                 },
               );
             }).toList(),

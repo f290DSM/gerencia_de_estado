@@ -1,23 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gerencia_de_estado/pages/providers/app_providers.dart';
 
-class CounterPage extends StatefulWidget {
+class CounterPage extends ConsumerWidget {
   const CounterPage({super.key});
 
   @override
-  State<CounterPage> createState() => _CounterPageState();
-}
-
-class _CounterPageState extends State<CounterPage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final counter = ref.watch(counterProvider);
+    print('Building CounterPage');
+    print('Counter: $counter');
     return Scaffold(
       appBar: AppBar(title: const Text('Counter Page')),
       body: Column(
@@ -28,13 +20,15 @@ class _CounterPageState extends State<CounterPage> {
           SizedBox(width: double.infinity),
           Text('Valor do contador'),
           Text(
-            _counter.toString(),
+            counter.toString(),
             style: Theme.of(context).textTheme.displayLarge,
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton.large(
-        onPressed: _incrementCounter,
+        onPressed: () {
+          ref.read(counterProvider.notifier).state++;
+        },
         child: const Icon(Icons.add),
       ),
     );
